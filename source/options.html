@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Options</title>
+
+<p id="permission-section" hidden>
+	<strong>Site access needed</strong><br />
+	Firefox has not granted this extension access to ntforum.net yet, so the
+	blocker cannot run.<br />
+	<button type="button" id="grant-permission">
+		Grant access to ntforum.net
+	</button>
+	<span id="permission-status"></span>
+</p>
+
+<form id="options-form" class="detail-view-container">
+	<p>
+		Enter a list of usernames and/or email addresses, separated by commas, with
+		no spaces<br />
+		<textarea id="trollList" name="trollList" rows="4" cols="50"></textarea>
+	</p>
+
+	<p>
+		What text should I replace their thread titles with?<br />
+		<input type="text" id="threadTitle" name="threadTitle" />
+	</p>
+
+	<p>
+		What text should I replace their message content with?<br />
+		<input type="text" id="messageContent" name="messageContent" />
+	</p>
+</form>
+
+<script src="options.js" type="module"></script>

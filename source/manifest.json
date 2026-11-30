@@ -1,0 +1,40 @@
+{
+	"$schema": "https://json.schemastore.org/chrome-manifest",
+	"name": "NTForum Troll Blocker",
+	"version": "0.0.0",
+	"description": "Some users are 'very smart'. This extension will help you to ignore them.",
+	"homepage_url": "https://github.com/phraemer/ntforumblock",
+	"manifest_version": 3,
+	"minimum_chrome_version": "121",
+	"browser_specific_settings": {
+		"gecko": {
+			"id": "awesome-extension@notlmn.github.io",
+			"strict_min_version": "121.0"
+		}
+	},
+	"icons": {
+		"128": "icon.png"
+	},
+	"permissions": [
+		"storage"
+	],
+	"host_permissions": [
+		"https://ntforum.net/*"
+	],
+	"content_scripts": [
+		{
+			"matches": [ "https://ntforum.net/*" ],
+			"js": [ "content-start.js", "content.js" ],
+			"css": [ "content.css" ],
+			"run_at": "document_idle"
+		}
+	],
+	"options_ui": {
+		"page": "options.html"
+	},
+	"background": {
+		"service_worker": "background.js",
+		"type": "module",
+		"scripts": [ "background.js" ]
+	}
+}
